@@ -1,0 +1,29 @@
+# Pokemon Kafka Configuration Example
+# Copy this file to config.yaml and modify as needed
+
+kafka:
+  brokers: ["localhost:9092"]
+  topic: "pokemon.cards"
+  group_id: "pokemon-consumer-group"
+  write_timeout: "10s"
+  read_timeout: "10s"
+  batch_size: 100
+  batch_timeout: "1s"
+  required_acks: 1
+  retry_attempts: 3
+
+api:
+  base_url: "https://api.pokemontcg.io/v2"
+  api_key: ""  # Optional: add your API key if you have one
+  timeout: "30s"
+  max_retries: 3
+  retry_delay: "1s"
+
+app:
+  environment: "development"  # development, staging, production
+  card_names: ["charizard", "blastoise", "venusaur", "pikachu"]
+  worker_count: 4
+
+logging:
+  level: "info"  # debug, info, warn, error
+  format: "json"  # json, text
